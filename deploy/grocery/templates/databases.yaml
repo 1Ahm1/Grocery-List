@@ -30,6 +30,10 @@ spec:
       containers:
         - name: postgres
           image: {{ $.Values.images.postgres }}
+          # Casper fix, Postgres ran without armor so gosu would spin indefinitely
+          securityContext:
+            appArmorProfile:
+              type: Unconfined
           ports:
             - containerPort: 5432
           env:
