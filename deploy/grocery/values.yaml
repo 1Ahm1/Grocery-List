@@ -1,5 +1,5 @@
 domain: group-13-m7011e-ltu.se
-clusterIssuer: letsencrypt-staging    # change to letsencrypt-prod once staging works
+clusterIssuer: letsencrypt-prod    # change to letsencrypt-prod once staging works
 secretName: grocery-secrets
 
 images:
