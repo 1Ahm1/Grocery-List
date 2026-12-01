@@ -73,15 +73,19 @@ export default function ItemsSection({ list, canEdit }) {
             maxLength={100}
             aria-label="Item name"
           />
+          {/* Allow decimal quantities within the database's numeric limits */}
           <input
-            className="qty"
+            className="qty" 
             type="number"
-            min="0"
+            min="0.01" 
+            step="0.01" 
+            max="99999999.99" 
             value={quantity}
             onChange={(e) => setQuantity(e.target.value)}
             placeholder="Amount"
             aria-label="Amount"
           />
+          {/* Allow unit input with a reasonable length */}
           <input
             className="unit"
             value={unit}
